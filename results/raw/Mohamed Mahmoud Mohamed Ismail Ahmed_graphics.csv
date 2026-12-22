@@ -1,0 +1,17 @@
+# sdl_renderer_backend,opengl
+program,balls,trial,seconds,frames,fps,sdl_renderer_backend,installed_gpus,active_gpu
+bouncing_balls,100,1,5.006062,161,32.161007,opengl,"45e3:00:00.0 3D controller: Microsoft Corporation Basic Render Driver; 9f40:00:00.0 3D controller: Microsoft Corporation Basic Render Driver","unknown"
+bouncing_balls,100,2,5.024489,173,34.431365,opengl,"45e3:00:00.0 3D controller: Microsoft Corporation Basic Render Driver; 9f40:00:00.0 3D controller: Microsoft Corporation Basic Render Driver","unknown"
+bouncing_balls,100,3,5.009342,169,33.736968,opengl,"45e3:00:00.0 3D controller: Microsoft Corporation Basic Render Driver; 9f40:00:00.0 3D controller: Microsoft Corporation Basic Render Driver","unknown"
+bouncing_balls,100,4,5.008363,177,35.340889,opengl,"45e3:00:00.0 3D controller: Microsoft Corporation Basic Render Driver; 9f40:00:00.0 3D controller: Microsoft Corporation Basic Render Driver","unknown"
+bouncing_balls,100,5,5.005715,185,36.957759,opengl,"45e3:00:00.0 3D controller: Microsoft Corporation Basic Render Driver; 9f40:00:00.0 3D controller: Microsoft Corporation Basic Render Driver","unknown"
+bouncing_balls,1000,1,5.011122,187,37.316990,opengl,"45e3:00:00.0 3D controller: Microsoft Corporation Basic Render Driver; 9f40:00:00.0 3D controller: Microsoft Corporation Basic Render Driver","unknown"
+bouncing_balls,1000,2,5.004534,180,35.967388,opengl,"45e3:00:00.0 3D controller: Microsoft Corporation Basic Render Driver; 9f40:00:00.0 3D controller: Microsoft Corporation Basic Render Driver","unknown"
+bouncing_balls,1000,3,5.000184,160,31.998823,opengl,"45e3:00:00.0 3D controller: Microsoft Corporation Basic Render Driver; 9f40:00:00.0 3D controller: Microsoft Corporation Basic Render Driver","unknown"
+bouncing_balls,1000,4,5.013705,189,37.696670,opengl,"45e3:00:00.0 3D controller: Microsoft Corporation Basic Render Driver; 9f40:00:00.0 3D controller: Microsoft Corporation Basic Render Driver","unknown"
+bouncing_balls,1000,5,5.009534,236,47.110173,opengl,"45e3:00:00.0 3D controller: Microsoft Corporation Basic Render Driver; 9f40:00:00.0 3D controller: Microsoft Corporation Basic Render Driver","unknown"
+bouncing_balls,10000,1,5.000141,215,42.998790,opengl,"45e3:00:00.0 3D controller: Microsoft Corporation Basic Render Driver; 9f40:00:00.0 3D controller: Microsoft Corporation Basic Render Driver","unknown"
+bouncing_balls,10000,2,5.007485,260,51.922275,opengl,"45e3:00:00.0 3D controller: Microsoft Corporation Basic Render Driver; 9f40:00:00.0 3D controller: Microsoft Corporation Basic Render Driver","unknown"
+bouncing_balls,10000,3,5.018673,256,51.009500,opengl,"45e3:00:00.0 3D controller: Microsoft Corporation Basic Render Driver; 9f40:00:00.0 3D controller: Microsoft Corporation Basic Render Driver","unknown"
+bouncing_balls,10000,4,5.004666,241,48.155064,opengl,"45e3:00:00.0 3D controller: Microsoft Corporation Basic Render Driver; 9f40:00:00.0 3D controller: Microsoft Corporation Basic Render Driver","unknown"
+bouncing_balls,10000,5,5.019752,255,50.799323,opengl,"45e3:00:00.0 3D controller: Microsoft Corporation Basic Render Driver; 9f40:00:00.0 3D controller: Microsoft Corporation Basic Render Driver","unknown"

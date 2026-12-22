@@ -1,0 +1,23 @@
+source_file,program,settings,metric,trials,mean,sample_stddev,unit
+Mohamed Mahmoud Mohamed Ismail Ahmed_matrix.csv,matrix,size=100,seconds_per_multiply,5,0.000363273,0.000008919,seconds/multiply
+Mohamed Mahmoud Mohamed Ismail Ahmed_matrix.csv,matrix,size=200,seconds_per_multiply,5,0.002654949,0.000033687,seconds/multiply
+Mohamed Mahmoud Mohamed Ismail Ahmed_matrix.csv,matrix,size=400,seconds_per_multiply,5,0.020509733,0.000406725,seconds/multiply
+Mohamed Mahmoud Mohamed Ismail Ahmed_primes.csv,primes,threads=1,seconds,5,1.315179024,0.010603342,seconds
+Mohamed Mahmoud Mohamed Ismail Ahmed_primes.csv,primes,threads=2,seconds,5,0.853619038,0.020484320,seconds
+Mohamed Mahmoud Mohamed Ismail Ahmed_primes.csv,primes,threads=4,seconds,5,0.486247275,0.025287729,seconds
+Mohamed Mahmoud Mohamed Ismail Ahmed_primes.csv,primes,threads=8,seconds,5,0.328566908,0.021926472,seconds
+Mohamed Mahmoud Mohamed Ismail Ahmed_graphics.csv,graphics,balls=100,fps,5,34.525597600,1.789009103,frames/second
+Mohamed Mahmoud Mohamed Ismail Ahmed_graphics.csv,graphics,balls=1000,fps,5,38.018008800,5.560975166,frames/second
+Mohamed Mahmoud Mohamed Ismail Ahmed_graphics.csv,graphics,balls=10000,fps,5,48.976990400,3.624263228,frames/second
+Mohamed Mahmoud Mohamed Ismail Ahmed_memory.csv,memory,order=row;size=1000,seconds_per_pass,5,0.000307621,0.000005185,seconds/pass
+Mohamed Mahmoud Mohamed Ismail Ahmed_memory.csv,memory,order=column;size=1000,seconds_per_pass,5,0.000558781,0.000007213,seconds/pass
+Mohamed Mahmoud Mohamed Ismail Ahmed_memory.csv,memory,order=row;size=3000,seconds_per_pass,5,0.002998714,0.000065483,seconds/pass
+Mohamed Mahmoud Mohamed Ismail Ahmed_memory.csv,memory,order=column;size=3000,seconds_per_pass,5,0.036661007,0.000828960,seconds/pass
+Mohamed Mahmoud Mohamed Ismail Ahmed_memory.csv,memory,order=row;size=5000,seconds_per_pass,5,0.008202913,0.000202793,seconds/pass
+Mohamed Mahmoud Mohamed Ismail Ahmed_memory.csv,memory,order=column;size=5000,seconds_per_pass,5,0.122729736,0.001189439,seconds/pass
+Mohamed Mahmoud Mohamed Ismail Ahmed_files.csv,files,file_count=100,create_seconds,5,0.002931151,0.000120900,seconds
+Mohamed Mahmoud Mohamed Ismail Ahmed_files.csv,files,file_count=100,delete_seconds,5,0.001767832,0.000028514,seconds
+Mohamed Mahmoud Mohamed Ismail Ahmed_files.csv,files,file_count=1000,create_seconds,5,0.037139081,0.000512805,seconds
+Mohamed Mahmoud Mohamed Ismail Ahmed_files.csv,files,file_count=1000,delete_seconds,5,0.019200783,0.000201969,seconds
+Mohamed Mahmoud Mohamed Ismail Ahmed_files.csv,files,file_count=10000,create_seconds,5,0.379655745,0.007702285,seconds
+Mohamed Mahmoud Mohamed Ismail Ahmed_files.csv,files,file_count=10000,delete_seconds,5,0.197638818,0.001460049,seconds
