@@ -6,7 +6,7 @@ Fill in one row for each member. Record the actual device used for the benchmark
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Youssef Mohamed Mahmoud Abdelhamid | MSI Thin 15 B13UC | 13th Gen Intel Core i7-13620H | 10 physical / 16 logical | 14 GiB recognized by Ubuntu (`free -h`) | Intel UHD Graphics (integrated); NVIDIA GeForce RTX 3050 Mobile | Intel UHD Graphics (confirmed by user; benchmark detector reported `unknown`) | Samsung MZVL4512HBLU-00BTW NVMe SSD, 476.9 GiB (512 GB nominal) | Ubuntu 26.04.1 LTS | GCC 15.2.0; `-O2 -std=c11 -Wall -Wextra -Wpedantic` |
 | Youssef Diaa Abdelmohsen Mahmoud Elghanam | [fill in] | [fill in] | [fill in] | [fill in] | [fill in] | [fill in] | [fill in] | [fill in] | [fill in] |
-| Mohamed Mahmoud Mohamed Ismail Ahmed | [fill in] | [fill in] | [fill in] | [fill in] | 45e3:00:00.0 3D controller: Microsoft Corporation Basic Render Driver; 9f40:00:00.0 3D controller: Microsoft Corporation Basic Render Driver | unknown | [fill in] | [fill in] | [fill in] |
+| Mohamed Mahmoud Mohamed Ismail Ahmed | Dell G15 5515 | AMD Ryzen 7 5800H | 8 physical / 16 logical | 7.4 GiB usable (Windows) | AMD Radeon Graphics (integrated); NVIDIA GeForce RTX 3050 Ti Laptop GPU | AMD Radeon Graphics (D3D12 via WSL2) | WDC PC SN530 NVMe SSD, 476.9 GiB (512 GB nominal) | Windows 11 Home + WSL2 Ubuntu 24.04 | GCC 13.3.0; -O2 -std=c11 -Wall -Wextra -Wpedantic |
 | Abdullah Elsherbiny | [fill in] | [fill in] | [fill in] | [fill in] | [fill in] | [fill in] | [fill in] | [fill in] | [fill in] |
 | Adham Hamada | [fill in] | [fill in] | [fill in] | [fill in] | [fill in] | [fill in] | [fill in] | [fill in] | [fill in] |
 
