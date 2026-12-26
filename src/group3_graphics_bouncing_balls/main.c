@@ -36,14 +36,59 @@ static void append_text(char *destination, size_t capacity, const char *text) {
     destination[used] = '\0';
 }
 
+#if defined(__linux__)
+/* WSL kernels report "microsoft" in their release string. */
+static int running_under_wsl(void) {
+    FILE *file = fopen("/proc/sys/kernel/osrelease", "r");
+    if (!file) return 0;
+    char release[256] = {0};
+    int wsl = fgets(release, sizeof release, file) &&
+              (strstr(release, "microsoft") || strstr(release, "Microsoft") || strstr(release, "WSL"));
+    fclose(file);
+    return wsl;
+}
+#endif
+
+/* GL_RENDERER string of the OpenGL context SDL's renderer is using, e.g.
+   "D3D12 (Intel(R) UHD Graphics)" or "llvmpipe (LLVM ...)". Empty when the
+   renderer backend is not OpenGL (Metal, Direct3D) or the query fails. */
+#if defined(_WIN32)
+#define GPU_GL_API __stdcall
+#else
+#define GPU_GL_API
+#endif
+typedef const unsigned char *(GPU_GL_API *GetStringFunction)(unsigned int);
+enum { GPU_GL_RENDERER = 0x1F01 };
+
+static void get_gl_renderer(char *renderer, size_t capacity) {
+    renderer[0] = '\0';
+    if (!SDL_GL_GetCurrentContext()) return;
+    void *address = SDL_GL_GetProcAddress("glGetString");
+    if (!address) return;
+    GetStringFunction get_string;
+    memcpy(&get_string, &address, sizeof get_string);
+    const unsigned char *name = get_string(GPU_GL_RENDERER);
+    if (name) append_text(renderer, capacity, (const char *)name);
+}
+
+static int is_software_renderer(const char *name) {
+    return strstr(name, "llvmpipe") || strstr(name, "softpipe") || strstr(name, "swrast") ||
+           strstr(name, "Software Rasterizer") || strstr(name, "GDI Generic");
+}
+
 static void get_installed_gpus(char *gpus, size_t capacity) {
     const char *command;
 #if defined(_WIN32)
-    command = "powershell.exe -NoProfile -Command 'Get-CimInstance Win32_VideoController | ForEach-Object { $_.Name }'";
+    command = "powershell.exe -NoProfile -Command \"(Get-CimInstance Win32_VideoController).Name\"";
 #elif defined(__APPLE__)
     command = "system_profiler SPDisplaysDataType 2>/dev/null | awk -F': ' '/Chipset Model:/ {print $2}'";
 #else
-    command = "lspci 2>/dev/null | grep -E 'VGA compatible controller|3D controller|Display controller' | sed -E 's/^[^:]*: (VGA compatible controller|3D controller|Display controller): //'";
+    if (running_under_wsl())
+        /* WSL exposes no PCI GPUs; ask Windows through WSL interop instead. */
+        command = "{ powershell.exe -NoProfile -Command '(Get-CimInstance Win32_VideoController).Name' || "
+                  "/mnt/c/Windows/System32/WindowsPowerShell/v1.0/powershell.exe -NoProfile -Command '(Get-CimInstance Win32_VideoController).Name'; } 2>/dev/null";
+    else
+        command = "lspci 2>/dev/null | grep -E 'VGA compatible controller|3D controller|Display controller' | sed -E 's/^[^:]*: (VGA compatible controller|3D controller|Display controller): //'";
 #endif
     FILE *pipe = RUN_COMMAND(command, "r");
     if (!pipe) {
@@ -123,6 +168,15 @@ static int get_glx_renderer(char *renderer, size_t capacity) {
 #endif
 
 static void get_active_gpu(const char *gpus, char *active, size_t capacity) {
+    char gl_renderer[256];
+    get_gl_renderer(gl_renderer, sizeof gl_renderer);
+    if (gl_renderer[0]) {
+        if (is_software_renderer(gl_renderer))
+            snprintf(active, capacity, "software renderer (%s)", gl_renderer);
+        else
+            snprintf(active, capacity, "%s", gl_renderer);
+        return;
+    }
 #if defined(__linux__)
     const char *vendor = linux_active_gpu_vendor();
     if (strcmp(vendor, "unknown") == 0) {
@@ -162,6 +216,9 @@ int main(void) {
     char active_gpu[512] = {0};
     get_installed_gpus(installed_gpus, sizeof installed_gpus);
     get_active_gpu(installed_gpus, active_gpu, sizeof active_gpu);
+    if (strncmp(active_gpu, "software renderer", 17) == 0)
+        fprintf(stderr, "WARNING: OpenGL is rendering on the CPU (%s); FPS will not measure the GPU.\n"
+                        "On WSL, run: export GALLIUM_DRIVER=d3d12\n", active_gpu);
     printf("# sdl_renderer_backend,%s\n", renderer_backend);
     puts("program,balls,trial,seconds,frames,fps,sdl_renderer_backend,installed_gpus,active_gpu");
     fflush(stdout);
