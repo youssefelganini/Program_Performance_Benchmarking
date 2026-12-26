@@ -1,0 +1,23 @@
+source_file,program,settings,metric,trials,mean,sample_stddev,unit
+Abdullah Ahmed Elsherbiny_matrix.csv,matrix,size=100,seconds_per_multiply,5,0.000454279,0.000006490,seconds/multiply
+Abdullah Ahmed Elsherbiny_matrix.csv,matrix,size=200,seconds_per_multiply,5,0.003462757,0.000025284,seconds/multiply
+Abdullah Ahmed Elsherbiny_matrix.csv,matrix,size=400,seconds_per_multiply,5,0.027004674,0.000171660,seconds/multiply
+Abdullah Ahmed Elsherbiny_primes.csv,primes,threads=1,seconds,5,1.072938873,0.000165385,seconds
+Abdullah Ahmed Elsherbiny_primes.csv,primes,threads=2,seconds,5,0.696389459,0.002893570,seconds
+Abdullah Ahmed Elsherbiny_primes.csv,primes,threads=4,seconds,5,0.385355074,0.003881190,seconds
+Abdullah Ahmed Elsherbiny_primes.csv,primes,threads=8,seconds,5,0.322620146,0.010975255,seconds
+Abdullah Ahmed Elsherbiny_graphics.csv,graphics,balls=100,fps,5,5872.881115200,15.588858854,frames/second
+Abdullah Ahmed Elsherbiny_graphics.csv,graphics,balls=1000,fps,5,5458.762456800,48.563979804,frames/second
+Abdullah Ahmed Elsherbiny_graphics.csv,graphics,balls=10000,fps,5,4174.214965800,47.575543989,frames/second
+Abdullah Ahmed Elsherbiny_memory.csv,memory,order=row;size=1000,seconds_per_pass,5,0.000329919,0.000002777,seconds/pass
+Abdullah Ahmed Elsherbiny_memory.csv,memory,order=column;size=1000,seconds_per_pass,5,0.000413693,0.000003826,seconds/pass
+Abdullah Ahmed Elsherbiny_memory.csv,memory,order=row;size=3000,seconds_per_pass,5,0.003528099,0.000023839,seconds/pass
+Abdullah Ahmed Elsherbiny_memory.csv,memory,order=column;size=3000,seconds_per_pass,5,0.028862582,0.000454458,seconds/pass
+Abdullah Ahmed Elsherbiny_memory.csv,memory,order=row;size=5000,seconds_per_pass,5,0.009881889,0.000013134,seconds/pass
+Abdullah Ahmed Elsherbiny_memory.csv,memory,order=column;size=5000,seconds_per_pass,5,0.098710179,0.000061564,seconds/pass
+Abdullah Ahmed Elsherbiny_files.csv,files,file_count=100,create_seconds,5,0.000959301,0.000027297,seconds
+Abdullah Ahmed Elsherbiny_files.csv,files,file_count=100,delete_seconds,5,0.000511725,0.000006047,seconds
+Abdullah Ahmed Elsherbiny_files.csv,files,file_count=1000,create_seconds,5,0.013335759,0.000125528,seconds
+Abdullah Ahmed Elsherbiny_files.csv,files,file_count=1000,delete_seconds,5,0.005916220,0.000052484,seconds
+Abdullah Ahmed Elsherbiny_files.csv,files,file_count=10000,create_seconds,5,0.135310417,0.000929570,seconds
+Abdullah Ahmed Elsherbiny_files.csv,files,file_count=10000,delete_seconds,5,0.061669532,0.000194673,seconds

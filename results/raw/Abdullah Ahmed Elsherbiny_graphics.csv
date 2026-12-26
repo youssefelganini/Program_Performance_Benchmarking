@@ -1,0 +1,17 @@
+# sdl_renderer_backend,opengl
+program,balls,trial,seconds,frames,fps,sdl_renderer_backend,installed_gpus,active_gpu
+bouncing_balls,100,1,5.000146,29328,5865.428833,opengl,"0000:00:02.0 VGA compatible controller: Intel Corporation TigerLake-LP GT2 [Iris Xe Graphics] (rev 03)","unknown"
+bouncing_balls,100,2,5.000167,29343,5868.404052,opengl,"0000:00:02.0 VGA compatible controller: Intel Corporation TigerLake-LP GT2 [Iris Xe Graphics] (rev 03)","unknown"
+bouncing_balls,100,3,5.000128,29272,5854.250340,opengl,"0000:00:02.0 VGA compatible controller: Intel Corporation TigerLake-LP GT2 [Iris Xe Graphics] (rev 03)","unknown"
+bouncing_balls,100,4,5.000049,29409,5881.742328,opengl,"0000:00:02.0 VGA compatible controller: Intel Corporation TigerLake-LP GT2 [Iris Xe Graphics] (rev 03)","unknown"
+bouncing_balls,100,5,5.000017,29473,5894.580023,opengl,"0000:00:02.0 VGA compatible controller: Intel Corporation TigerLake-LP GT2 [Iris Xe Graphics] (rev 03)","unknown"
+bouncing_balls,1000,1,5.000021,27700,5539.977247,opengl,"0000:00:02.0 VGA compatible controller: Intel Corporation TigerLake-LP GT2 [Iris Xe Graphics] (rev 03)","unknown"
+bouncing_balls,1000,2,5.000022,27319,5463.776236,opengl,"0000:00:02.0 VGA compatible controller: Intel Corporation TigerLake-LP GT2 [Iris Xe Graphics] (rev 03)","unknown"
+bouncing_balls,1000,3,5.000172,27216,5443.012951,opengl,"0000:00:02.0 VGA compatible controller: Intel Corporation TigerLake-LP GT2 [Iris Xe Graphics] (rev 03)","unknown"
+bouncing_balls,1000,4,5.000098,27150,5429.893336,opengl,"0000:00:02.0 VGA compatible controller: Intel Corporation TigerLake-LP GT2 [Iris Xe Graphics] (rev 03)","unknown"
+bouncing_balls,1000,5,5.000044,27086,5417.152514,opengl,"0000:00:02.0 VGA compatible controller: Intel Corporation TigerLake-LP GT2 [Iris Xe Graphics] (rev 03)","unknown"
+bouncing_balls,10000,1,5.000210,20653,4130.426464,opengl,"0000:00:02.0 VGA compatible controller: Intel Corporation TigerLake-LP GT2 [Iris Xe Graphics] (rev 03)","unknown"
+bouncing_balls,10000,2,5.000048,20974,4194.759727,opengl,"0000:00:02.0 VGA compatible controller: Intel Corporation TigerLake-LP GT2 [Iris Xe Graphics] (rev 03)","unknown"
+bouncing_balls,10000,3,5.000241,20970,4193.798210,opengl,"0000:00:02.0 VGA compatible controller: Intel Corporation TigerLake-LP GT2 [Iris Xe Graphics] (rev 03)","unknown"
+bouncing_balls,10000,4,5.000145,21162,4232.276906,opengl,"0000:00:02.0 VGA compatible controller: Intel Corporation TigerLake-LP GT2 [Iris Xe Graphics] (rev 03)","unknown"
+bouncing_balls,10000,5,5.000226,20600,4119.813522,opengl,"0000:00:02.0 VGA compatible controller: Intel Corporation TigerLake-LP GT2 [Iris Xe Graphics] (rev 03)","unknown"
