@@ -6,9 +6,9 @@ Adham Bahaa Eldin Hamada_primes.csv,primes,threads=1,seconds,5,3.003912201,0.006
 Adham Bahaa Eldin Hamada_primes.csv,primes,threads=2,seconds,5,1.991419951,0.046467279,seconds
 Adham Bahaa Eldin Hamada_primes.csv,primes,threads=4,seconds,5,1.158530747,0.025006951,seconds
 Adham Bahaa Eldin Hamada_primes.csv,primes,threads=8,seconds,5,0.694559015,0.023235364,seconds
-Adham Bahaa Eldin Hamada_graphics.csv,graphics,balls=100,fps,5,161.256480400,1.069940648,frames/second
-Adham Bahaa Eldin Hamada_graphics.csv,graphics,balls=1000,fps,5,160.574064400,1.242460404,frames/second
-Adham Bahaa Eldin Hamada_graphics.csv,graphics,balls=10000,fps,5,155.672444200,1.068245736,frames/second
+Adham Bahaa Eldin Hamada_graphics.csv,graphics,balls=100,fps,5,170.517943400,0.925935441,frames/second
+Adham Bahaa Eldin Hamada_graphics.csv,graphics,balls=1000,fps,5,169.143066600,1.391509714,frames/second
+Adham Bahaa Eldin Hamada_graphics.csv,graphics,balls=10000,fps,5,162.259307200,0.828182967,frames/second
 Adham Bahaa Eldin Hamada_memory.csv,memory,order=row;size=1000,seconds_per_pass,5,0.000331130,0.000013388,seconds/pass
 Adham Bahaa Eldin Hamada_memory.csv,memory,order=column;size=1000,seconds_per_pass,5,0.000463300,0.000016023,seconds/pass
 Adham Bahaa Eldin Hamada_memory.csv,memory,order=row;size=3000,seconds_per_pass,5,0.003805098,0.000235513,seconds/pass
