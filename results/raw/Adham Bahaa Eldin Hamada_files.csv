@@ -1,0 +1,16 @@
+program,file_count,trial,create_seconds,create_repetitions,delete_seconds,delete_repetitions
+small_file_create_delete,100,1,0.001410322,2128,0.000917442,3270
+small_file_create_delete,100,2,0.001385946,2165,0.000918324,3267
+small_file_create_delete,100,3,0.001422893,2109,0.000922513,3252
+small_file_create_delete,100,4,0.001404401,2137,0.000932770,3217
+small_file_create_delete,100,5,0.001402456,2140,0.000928802,3230
+small_file_create_delete,1000,1,0.017092564,176,0.010070288,298
+small_file_create_delete,1000,2,0.017212953,175,0.010069922,298
+small_file_create_delete,1000,3,0.016846566,179,0.010157718,296
+small_file_create_delete,1000,4,0.017166400,175,0.010109874,297
+small_file_create_delete,1000,5,0.019554866,154,0.011358436,265
+small_file_create_delete,10000,1,0.199514178,16,0.118149184,26
+small_file_create_delete,10000,2,0.198455928,16,0.116531402,26
+small_file_create_delete,10000,3,0.184414687,17,0.123368715,25
+small_file_create_delete,10000,4,0.197218252,16,0.112248658,27
+small_file_create_delete,10000,5,0.177445514,17,0.115540283,26
