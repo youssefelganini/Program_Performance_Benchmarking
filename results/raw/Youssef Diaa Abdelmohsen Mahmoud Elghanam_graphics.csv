@@ -1,0 +1,17 @@
+# sdl_renderer_backend,metal
+program,balls,trial,seconds,frames,fps,sdl_renderer_backend,installed_gpus,active_gpu
+bouncing_balls,100,1,5.000241,2812,562.372926,metal,"Apple M4","Apple M4"
+bouncing_balls,100,2,5.000884,2795,558.901144,metal,"Apple M4","Apple M4"
+bouncing_balls,100,3,5.000340,2787,557.362095,metal,"Apple M4","Apple M4"
+bouncing_balls,100,4,5.001130,2731,546.076596,metal,"Apple M4","Apple M4"
+bouncing_balls,100,5,5.002780,2656,530.904843,metal,"Apple M4","Apple M4"
+bouncing_balls,1000,1,5.006055,591,118.057043,metal,"Apple M4","Apple M4"
+bouncing_balls,1000,2,5.001226,597,119.370734,metal,"Apple M4","Apple M4"
+bouncing_balls,1000,3,5.001760,601,120.157715,metal,"Apple M4","Apple M4"
+bouncing_balls,1000,4,5.001131,595,118.973088,metal,"Apple M4","Apple M4"
+bouncing_balls,1000,5,5.000894,567,113.379722,metal,"Apple M4","Apple M4"
+bouncing_balls,10000,1,5.005602,601,120.065469,metal,"Apple M4","Apple M4"
+bouncing_balls,10000,2,5.002691,601,120.135344,metal,"Apple M4","Apple M4"
+bouncing_balls,10000,3,5.000487,3193,638.537844,metal,"Apple M4","Apple M4"
+bouncing_balls,10000,4,5.001528,3818,763.366652,metal,"Apple M4","Apple M4"
+bouncing_balls,10000,5,5.000355,3804,760.746019,metal,"Apple M4","Apple M4"

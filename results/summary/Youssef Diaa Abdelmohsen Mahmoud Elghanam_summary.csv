@@ -1,0 +1,23 @@
+source_file,program,settings,metric,trials,mean,sample_stddev,unit
+Youssef Diaa Abdelmohsen Mahmoud Elghanam_matrix.csv,matrix,size=100,seconds_per_multiply,5,0.000093593,0.000000173,seconds/multiply
+Youssef Diaa Abdelmohsen Mahmoud Elghanam_matrix.csv,matrix,size=200,seconds_per_multiply,5,0.000994396,0.000002025,seconds/multiply
+Youssef Diaa Abdelmohsen Mahmoud Elghanam_matrix.csv,matrix,size=400,seconds_per_multiply,5,0.007945711,0.000000417,seconds/multiply
+Youssef Diaa Abdelmohsen Mahmoud Elghanam_primes.csv,primes,threads=1,seconds,5,0.818286000,0.004870061,seconds
+Youssef Diaa Abdelmohsen Mahmoud Elghanam_primes.csv,primes,threads=2,seconds,5,0.508602200,0.002070043,seconds
+Youssef Diaa Abdelmohsen Mahmoud Elghanam_primes.csv,primes,threads=4,seconds,5,0.293981200,0.000867807,seconds
+Youssef Diaa Abdelmohsen Mahmoud Elghanam_primes.csv,primes,threads=8,seconds,5,0.217275199,0.002959630,seconds
+Youssef Diaa Abdelmohsen Mahmoud Elghanam_graphics.csv,graphics,balls=100,fps,5,551.123520800,12.847438752,frames/second
+Youssef Diaa Abdelmohsen Mahmoud Elghanam_graphics.csv,graphics,balls=1000,fps,5,117.987660400,2.684725654,frames/second
+Youssef Diaa Abdelmohsen Mahmoud Elghanam_graphics.csv,graphics,balls=10000,fps,5,480.570265600,332.905033703,frames/second
+Youssef Diaa Abdelmohsen Mahmoud Elghanam_memory.csv,memory,order=row;size=1000,seconds_per_pass,5,0.000038776,0.000000371,seconds/pass
+Youssef Diaa Abdelmohsen Mahmoud Elghanam_memory.csv,memory,order=column;size=1000,seconds_per_pass,5,0.000336768,0.000009980,seconds/pass
+Youssef Diaa Abdelmohsen Mahmoud Elghanam_memory.csv,memory,order=row;size=3000,seconds_per_pass,5,0.000454964,0.000024122,seconds/pass
+Youssef Diaa Abdelmohsen Mahmoud Elghanam_memory.csv,memory,order=column;size=3000,seconds_per_pass,5,0.004266475,0.000028173,seconds/pass
+Youssef Diaa Abdelmohsen Mahmoud Elghanam_memory.csv,memory,order=row;size=5000,seconds_per_pass,5,0.001408407,0.000000804,seconds/pass
+Youssef Diaa Abdelmohsen Mahmoud Elghanam_memory.csv,memory,order=column;size=5000,seconds_per_pass,5,0.048545355,0.000089256,seconds/pass
+Youssef Diaa Abdelmohsen Mahmoud Elghanam_files.csv,files,file_count=100,create_seconds,5,0.005842628,0.000070161,seconds
+Youssef Diaa Abdelmohsen Mahmoud Elghanam_files.csv,files,file_count=100,delete_seconds,5,0.004331477,0.000130662,seconds
+Youssef Diaa Abdelmohsen Mahmoud Elghanam_files.csv,files,file_count=1000,create_seconds,5,0.063441991,0.001722472,seconds
+Youssef Diaa Abdelmohsen Mahmoud Elghanam_files.csv,files,file_count=1000,delete_seconds,5,0.047589780,0.001229370,seconds
+Youssef Diaa Abdelmohsen Mahmoud Elghanam_files.csv,files,file_count=10000,create_seconds,5,0.567669900,0.014142892,seconds
+Youssef Diaa Abdelmohsen Mahmoud Elghanam_files.csv,files,file_count=10000,delete_seconds,5,0.349607422,0.003768533,seconds
