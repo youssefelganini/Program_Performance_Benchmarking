@@ -1,0 +1,483 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,microtype}
+\usepackage[margin=2.2cm]{geometry}
+\usepackage{booktabs,array,float,amsmath}
+\usepackage[font=small,labelfont=bf]{caption}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18,
+  every axis/.append style={width=0.47\textwidth,height=6cm,grid=major,grid style={gray!25},
+    minor tick style={draw=none},
+    label style={font=\small},tick label style={font=\footnotesize},title style={font=\small\bfseries},
+    legend style={draw=none,font=\footnotesize,/tikz/every even column/.append style={column sep=6pt}}},
+  dev0/.style={color=cA,mark=*,thick,mark options={fill=cA,solid},solid},
+  dev1/.style={color=cB,mark=square*,thick,mark options={fill=cB,solid},solid},
+  dev2/.style={color=cC,mark=triangle*,thick,mark options={fill=cC,solid},solid},
+  dev3/.style={color=cD,mark=diamond*,thick,mark options={fill=cD,solid},solid},
+  dev4/.style={color=cE,mark=pentagon*,thick,mark options={fill=cE,solid},solid}}
+\definecolor{cA}{HTML}{0072B2}
+\definecolor{cB}{HTML}{D55E00}
+\definecolor{cC}{HTML}{009E73}
+\definecolor{cD}{HTML}{B0508F}
+\definecolor{cE}{HTML}{333333}
+\usepackage[hidelinks]{hyperref}
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{6pt}
+
+\begin{document}
+\begin{titlepage}
+\centering
+{\large Alexandria University\\[3pt] Faculty of Engineering\par}
+\vspace{1cm}
+{\large Computer Organization\\[3pt] Fall 2026\par}
+\vspace{3.5cm}
+\rule{\textwidth}{0.8pt}\par\vspace{0.6cm}
+{\Huge\bfseries Program Performance\\[8pt] Benchmarking\par}
+\vspace{0.4cm}
+{\Large Performance Lab Report\par}
+\vspace{0.4cm}\rule{\textwidth}{0.8pt}\par
+\vspace{2.5cm}
+{\large\bfseries Team members\par}
+\vspace{0.5cm}
+{\large\renewcommand{\arraystretch}{1.45}
+\begin{tabular}{@{}l@{\hspace{1.5cm}}c@{}}\toprule
+\textbf{Name} & \textbf{ID}\\ \midrule
+Adham Bahaa Eldin Mohamed Hamada & 24010092\\
+Abdullah Ahmed Mohamed Elsherbiny & 24010411\\
+Mohamed Mahmoud Mohamed Ismail & 24010650\\
+Youssef Diaa Abdelmohsen Mahmoud Elghanam & 24010851\\
+Youssef Mohamed Mahmoud Abdelhamid & 24010873\\
+\bottomrule\end{tabular}\par}
+\vfill
+{\large December 2026\par}
+\end{titlepage}
+
+We ran five programs on five laptops, one per team member, and compared the results. Each test was run five times on every device with the same input. Devices are referred to by the short names in Table~\ref{tab:dev}.
+
+\section{Device specifications}
+
+\begin{table}[H]\centering\footnotesize
+\caption{The five devices.}\label{tab:dev}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}l*{5}{L{2.55cm}}@{}}\toprule
+& \textbf{MSI Thin 15} & \textbf{MacBook Air M4} & \textbf{Dell G15} & \textbf{Inspiron 15} & \textbf{HP ZBook G7}\\ \midrule
+Member & Youssef Mohamed & Youssef Elghanam & Mohamed Mahmoud & Abdullah Elsherbiny & Adham Hamada\\ \addlinespace
+Model & MSI Thin 15 B13UC & Apple MacBook Air M4 (2025) & Dell G15 5515 & Dell Inspiron 15 5510 & HP ZBook Studio G7\\ \addlinespace
+CPU & Intel Core i7-13620H & Apple M4 (ARM64) & AMD Ryzen 7 5800H & Intel Core i7-11390H & Intel Core i7-10850H\\ \addlinespace
+Cores / threads & 10 / 16 & 10 / 10 (4 fast + 6 efficient) & 8 / 16 & 4 / 8 & 6 / 12\\ \addlinespace
+RAM & 14 GiB usable & 16 GB unified & 7.4 GiB usable & 7.5 GiB usable & 32 GB (15 GiB in WSL2)\\ \addlinespace
+GPU used & Intel UHD Graphics & Apple M4 10-core GPU & AMD Radeon Graphics & Intel Iris Xe & Intel UHD Graphics\\ \addlinespace
+Other GPU & NVIDIA RTX 3050 & None & NVIDIA RTX 3050 Ti & None & NVIDIA Quadro T1000\\ \addlinespace
+Storage & 512 GB NVMe SSD & 512 GB SSD & 512 GB NVMe SSD & 512 GB NVMe SSD & 512 GB NVMe SSD\\ \addlinespace
+OS & Ubuntu 26.04 & macOS 26.5 & Windows 11 + WSL2 Ubuntu 24.04 & Ubuntu 24.04 & Windows 11 + WSL2 Ubuntu 26.04\\ \addlinespace
+Compiler & GCC 15.2 & Apple clang 17 & GCC 13.3 & GCC 13.3 & GCC 15.2\\
+\bottomrule\end{tabular}\end{table}
+
+\section{Programs}
+
+All programs are written in C and compiled with \texttt{-O2 -std=c11}.
+
+\begin{table}[H]\centering\small
+\caption{The five selected programs.}
+\begin{tabular}{@{}l L{8.4cm} L{4.2cm}@{}}\toprule
+Group & What it does & Mainly tests\\ \midrule
+1(c) Matrix & Multiplies two $n\times n$ matrices of doubles with three nested loops, for $n=100$, 200, 400. & One CPU core\\ \addlinespace
+2(b) Primes & Counts the primes up to $10^7$ by trial division. The range is split into equal parts for 1, 2, 4 and 8 POSIX threads. & All CPU cores\\ \addlinespace
+3(a) Balls & Moves 100, 1{,}000 or 10{,}000 balls in a $1280\times720$ window using SDL2 and counts frames for 5 seconds. Each ball is drawn as one point. & Graphics (GPU, driver and display system)\\ \addlinespace
+4(c) 2D array & Adds all elements of an $n\times n$ array of 4-byte integers, first by rows and then by columns, for $n=1000$, 3000, 5000. & Memory and cache\\ \addlinespace
+5(b) Files & Creates and then deletes 100, 1{,}000 or 10{,}000 small text files (15 bytes each). & File system and disk\\
+\bottomrule\end{tabular}\end{table}
+
+\textbf{Measurement.} Many of the tests finish in milliseconds. The matrix, array and file programs therefore repeat the same work until at least 3 seconds have passed, and report the average time of one repetition as one run. The tables show all five runs, their mean and their sample standard deviation.
+
+\section{Results}
+
+Table~\ref{tab:sum} compares the devices on the largest test of each program. The full results follow.
+
+\begin{table}[H]\centering\small
+\caption{Mean result for the largest test of each program. The best device is in bold.}\label{tab:sum}
+\setlength{\tabcolsep}{2.9pt}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Test & MSI Thin 15 & MacBook Air M4 & Dell G15 & Inspiron 15 & HP ZBook G7\\ \midrule
+Matrix, $400\times400$ (ms) & 21.8 & \textbf{7.9} & 20.5 & 27.0 & 32.1 \\
+Primes, 8 threads (s) & 0.538 & \textbf{0.217} & 0.329 & 0.323 & 0.695 \\
+Balls, 10{,}000 (FPS) & 3328 & 481 & 49 & \textbf{4174} & 162 \\
+Array by rows, $5000\times5000$ (ms) & 8.2 & \textbf{1.4} & 8.2 & 9.9 & 10.3 \\
+Array by columns, $5000\times5000$ (ms) & 102.0 & \textbf{48.5} & 122.7 & 98.7 & 201.7 \\
+Create 10{,}000 files (ms) & \textbf{116.9} & 567.7 & 379.7 & 135.3 & 191.4 \\
+Delete 10{,}000 files (ms) & \textbf{43.2} & 349.6 & 197.6 & 61.7 & 117.2 \\
+\bottomrule\end{tabular}\end{table}
+
+\subsection{Matrix multiplication}
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[title={},xlabel={Matrix size $n$},ylabel={Time (ms)},xmode=log,ymode=log,xtick={100,200,400},xticklabels={{100},{200},{400}},width=0.62\textwidth,height=6.2cm,legend to name=leg,legend columns=5,]
+\addplot+[dev0] coordinates {(100,0.384078) (200,2.83696) (400,21.7715)};
+\addlegendentry{MSI Thin 15}
+\addplot+[dev1] coordinates {(100,0.0935932) (200,0.994396) (400,7.94571)};
+\addlegendentry{MacBook Air M4}
+\addplot+[dev2] coordinates {(100,0.363273) (200,2.65495) (400,20.5097)};
+\addlegendentry{Dell G15}
+\addplot+[dev3] coordinates {(100,0.454279) (200,3.46276) (400,27.0047)};
+\addlegendentry{Inspiron 15}
+\addplot+[dev4] coordinates {(100,0.510024) (200,3.8155) (400,32.149)};
+\addlegendentry{HP ZBook G7}
+\end{axis}
+\end{tikzpicture}
+\par\smallskip\ref{leg}
+\caption{Matrix multiplication: mean time vs.\ matrix size (log scales).}\label{fig:m}
+\end{figure}
+\begin{table}[H]\centering\small
+\caption{Matrix multiplication: time per multiplication (ms).}\label{tab:m}
+\begin{tabular}{llrrrrrrr}\toprule
+Device & Size & Run 1 & Run 2 & Run 3 & Run 4 & Run 5 & Mean & Std.\ dev. \\ \midrule
+MSI Thin 15 & $100\times100$ & 0.3867 & 0.3833 & 0.3833 & 0.3832 & 0.3838 & \textbf{0.3841} & 0.0015 \\
+ & $200\times200$ & 2.847 & 2.829 & 2.836 & 2.844 & 2.829 & \textbf{2.837} & 0.008 \\
+ & $400\times400$ & 21.756 & 21.765 & 21.754 & 21.751 & 21.832 & \textbf{21.772} & 0.034 \\
+\addlinespace
+MacBook Air M4 & $100\times100$ & 0.0939 & 0.0935 & 0.0935 & 0.0935 & 0.0935 & \textbf{0.0936} & 0.0002 \\
+ & $200\times200$ & 0.9934 & 0.9937 & 0.9934 & 0.9980 & 0.9935 & \textbf{0.9944} & 0.0020 \\
+ & $400\times400$ & 7.945 & 7.946 & 7.946 & 7.946 & 7.946 & \textbf{7.946} & 0.0004 \\
+\addlinespace
+Dell G15 & $100\times100$ & 0.3682 & 0.3608 & 0.3666 & 0.3490 & 0.3718 & \textbf{0.3633} & 0.0089 \\
+ & $200\times200$ & 2.697 & 2.685 & 2.625 & 2.636 & 2.631 & \textbf{2.655} & 0.034 \\
+ & $400\times400$ & 21.184 & 20.453 & 20.444 & 20.387 & 20.081 & \textbf{20.510} & 0.407 \\
+\addlinespace
+Inspiron 15 & $100\times100$ & 0.4452 & 0.4506 & 0.4554 & 0.4585 & 0.4616 & \textbf{0.4543} & 0.0065 \\
+ & $200\times200$ & 3.430 & 3.447 & 3.464 & 3.482 & 3.492 & \textbf{3.463} & 0.025 \\
+ & $400\times400$ & 26.785 & 26.893 & 27.015 & 27.113 & 27.218 & \textbf{27.005} & 0.172 \\
+\addlinespace
+HP ZBook G7 & $100\times100$ & 0.4794 & 0.5176 & 0.5092 & 0.5196 & 0.5244 & \textbf{0.5100} & 0.0180 \\
+ & $200\times200$ & 3.792 & 3.814 & 3.816 & 3.828 & 3.827 & \textbf{3.815} & 0.015 \\
+ & $400\times400$ & 30.445 & 33.507 & 31.896 & 32.515 & 32.381 & \textbf{32.149} & 1.118 \\
+\bottomrule\end{tabular}\end{table}
+
+\subsection{Parallel prime counting}
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[title={Time},xlabel={Threads},ylabel={Time (s)},xmode=log,ymode=log,xtick={1,2,4,8},xticklabels={{1},{2},{4},{8}},ytick={0.25,0.5,1,2,3},yticklabels={0.25,0.5,1,2,3},]
+\addplot+[dev0] coordinates {(1,2.79408) (2,1.74369) (4,0.932672) (8,0.538388)};
+\addplot+[dev1] coordinates {(1,0.818286) (2,0.508602) (4,0.293981) (8,0.217275)};
+\addplot+[dev2] coordinates {(1,1.31518) (2,0.853619) (4,0.486247) (8,0.328567)};
+\addplot+[dev3] coordinates {(1,1.07294) (2,0.696389) (4,0.385355) (8,0.32262)};
+\addplot+[dev4] coordinates {(1,3.00391) (2,1.99142) (4,1.15853) (8,0.694559)};
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[title={Speedup},xlabel={Threads},ylabel={Speedup over 1 thread},xmode=log,ymode=linear,xtick={1,2,4,8},xticklabels={{1},{2},{4},{8}},ymin=0.8,ymax=8.8,ytick={1,2,4,6,8},]
+\addplot+[dev0] coordinates {(1,1) (2,1.60239) (4,2.99578) (8,5.18972)};
+\addplot+[dev1] coordinates {(1,1) (2,1.60889) (4,2.78346) (8,3.76613)};
+\addplot+[dev2] coordinates {(1,1) (2,1.54071) (4,2.70475) (8,4.00277)};
+\addplot+[dev3] coordinates {(1,1) (2,1.54072) (4,2.78429) (8,3.3257)};
+\addplot+[dev4] coordinates {(1,1) (2,1.50843) (4,2.59286) (8,4.32492)};
+\addplot[black,dashed,domain=1:8,samples=40]{x};
+\node[font=\scriptsize,anchor=east] at (axis cs:5.6,6.2){perfect};
+\end{axis}
+\end{tikzpicture}
+\par\smallskip\ref{leg}
+\caption{Prime counting: mean time (left) and speedup (right) vs.\ number of threads.}\label{fig:p}
+\end{figure}
+\begin{table}[H]\centering\small
+\caption{Counting primes up to $10^7$: time (s).}\label{tab:p}
+\begin{tabular}{llrrrrrrr}\toprule
+Device & Threads & Run 1 & Run 2 & Run 3 & Run 4 & Run 5 & Mean & Std.\ dev. \\ \midrule
+MSI Thin 15 & 1 & 2.806 & 2.788 & 2.790 & 2.797 & 2.790 & \textbf{2.794} & 0.007 \\
+ & 2 & 1.743 & 1.743 & 1.747 & 1.744 & 1.742 & \textbf{1.744} & 0.002 \\
+ & 4 & 0.9325 & 0.9328 & 0.9329 & 0.9328 & 0.9324 & \textbf{0.9327} & 0.0002 \\
+ & 8 & 0.5615 & 0.6107 & 0.4800 & 0.4802 & 0.5595 & \textbf{0.5384} & 0.0570 \\
+\addlinespace
+MacBook Air M4 & 1 & 0.8264 & 0.8159 & 0.8190 & 0.8158 & 0.8143 & \textbf{0.8183} & 0.0049 \\
+ & 2 & 0.5108 & 0.5055 & 0.5087 & 0.5101 & 0.5079 & \textbf{0.5086} & 0.0021 \\
+ & 4 & 0.2933 & 0.2933 & 0.2935 & 0.2948 & 0.2950 & \textbf{0.2940} & 0.0009 \\
+ & 8 & 0.2208 & 0.2159 & 0.2193 & 0.2132 & 0.2171 & \textbf{0.2173} & 0.0030 \\
+\addlinespace
+Dell G15 & 1 & 1.299 & 1.321 & 1.312 & 1.327 & 1.317 & \textbf{1.315} & 0.011 \\
+ & 2 & 0.8288 & 0.8399 & 0.8740 & 0.8505 & 0.8749 & \textbf{0.8536} & 0.0205 \\
+ & 4 & 0.4569 & 0.5063 & 0.5005 & 0.4606 & 0.5069 & \textbf{0.4862} & 0.0253 \\
+ & 8 & 0.3152 & 0.3307 & 0.3654 & 0.3211 & 0.3104 & \textbf{0.3286} & 0.0219 \\
+\addlinespace
+Inspiron 15 & 1 & 1.073 & 1.073 & 1.073 & 1.073 & 1.073 & \textbf{1.073} & 0.0002 \\
+ & 2 & 0.6920 & 0.6953 & 0.6969 & 0.6994 & 0.6983 & \textbf{0.6964} & 0.0029 \\
+ & 4 & 0.3812 & 0.3826 & 0.3850 & 0.3868 & 0.3911 & \textbf{0.3854} & 0.0039 \\
+ & 8 & 0.3361 & 0.3076 & 0.3208 & 0.3186 & 0.3301 & \textbf{0.3226} & 0.0110 \\
+\addlinespace
+HP ZBook G7 & 1 & 3.009 & 2.996 & 3.012 & 2.998 & 3.004 & \textbf{3.004} & 0.007 \\
+ & 2 & 1.990 & 1.939 & 1.977 & 2.066 & 1.985 & \textbf{1.991} & 0.046 \\
+ & 4 & 1.149 & 1.183 & 1.184 & 1.151 & 1.125 & \textbf{1.159} & 0.025 \\
+ & 8 & 0.6672 & 0.7190 & 0.7176 & 0.6908 & 0.6782 & \textbf{0.6946} & 0.0232 \\
+\bottomrule\end{tabular}\end{table}
+
+\subsection{Bouncing balls}
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[title={},xlabel={Balls},ylabel={FPS},xmode=log,ymode=log,xtick={100,1000,10000},xticklabels={{100},{1{,}000},{10{,}000}},width=0.62\textwidth,height=6.2cm,]
+\addplot+[dev0] coordinates {(100,5221.75) (1000,4597.96) (10000,3327.96)};
+\addplot+[dev1] coordinates {(100,551.124) (1000,117.988) (10000,480.57)};
+\addplot+[dev2] coordinates {(100,34.5256) (1000,38.018) (10000,48.977)};
+\addplot+[dev3] coordinates {(100,5872.88) (1000,5458.76) (10000,4174.21)};
+\addplot+[dev4] coordinates {(100,170.518) (1000,169.143) (10000,162.259)};
+\end{axis}
+\end{tikzpicture}
+\par\smallskip\ref{leg}
+\caption{Bouncing balls: mean FPS vs.\ number of balls (log scales, higher is better).}\label{fig:g}
+\end{figure}
+\begin{table}[H]\centering\small
+\caption{Bouncing balls: frames per second (higher is better).}\label{tab:g}
+\begin{tabular}{llrrrrrrr}\toprule
+Device & Balls & Run 1 & Run 2 & Run 3 & Run 4 & Run 5 & Mean & Std.\ dev. \\ \midrule
+MSI Thin 15 & 100 & 5285.2 & 5246.8 & 5264.9 & 5053.3 & 5258.6 & \textbf{5221.8} & 95.2 \\
+ & 1{,}000 & 4505.3 & 4681.3 & 4528.7 & 4664.2 & 4610.2 & \textbf{4598.0} & 78.8 \\
+ & 10{,}000 & 3332.5 & 3344.1 & 3351.6 & 3297.5 & 3314.1 & \textbf{3328.0} & 22.1 \\
+\addlinespace
+MacBook Air M4 & 100 & 562.4 & 558.9 & 557.4 & 546.1 & 530.9 & \textbf{551.1} & 12.8 \\
+ & 1{,}000 & 118.1 & 119.4 & 120.2 & 119.0 & 113.4 & \textbf{118.0} & 2.7 \\
+ & 10{,}000 & 120.1 & 120.1 & 638.5 & 763.4 & 760.7 & \textbf{480.6} & 332.9 \\
+\addlinespace
+Dell G15 & 100 & 32.161 & 34.431 & 33.737 & 35.341 & 36.958 & \textbf{34.526} & 1.789 \\
+ & 1{,}000 & 37.317 & 35.967 & 31.999 & 37.697 & 47.110 & \textbf{38.018} & 5.561 \\
+ & 10{,}000 & 42.999 & 51.922 & 51.010 & 48.155 & 50.799 & \textbf{48.977} & 3.624 \\
+\addlinespace
+Inspiron 15 & 100 & 5865.4 & 5868.4 & 5854.3 & 5881.7 & 5894.6 & \textbf{5872.9} & 15.6 \\
+ & 1{,}000 & 5540.0 & 5463.8 & 5443.0 & 5429.9 & 5417.2 & \textbf{5458.8} & 48.6 \\
+ & 10{,}000 & 4130.4 & 4194.8 & 4193.8 & 4232.3 & 4119.8 & \textbf{4174.2} & 47.6 \\
+\addlinespace
+HP ZBook G7 & 100 & 169.6 & 169.5 & 171.5 & 171.0 & 171.1 & \textbf{170.5} & 0.9 \\
+ & 1{,}000 & 168.1 & 168.6 & 169.4 & 168.2 & 171.5 & \textbf{169.1} & 1.4 \\
+ & 10{,}000 & 163.5 & 162.4 & 162.2 & 162.0 & 161.2 & \textbf{162.3} & 0.8 \\
+\bottomrule\end{tabular}\end{table}
+
+\subsection{2D array sum}
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[title={By rows},xlabel={Array size $n$},ylabel={Time (ms)},xmode=log,ymode=log,xtick={1000,3000,5000},xticklabels={{1{,}000},{3{,}000},{5{,}000}},ymin=0.02,ymax=400,]
+\addplot+[dev0] coordinates {(1000,0.265248) (3000,2.81604) (5000,8.21272)};
+\addplot+[dev1] coordinates {(1000,0.0387762) (3000,0.454964) (5000,1.40841)};
+\addplot+[dev2] coordinates {(1000,0.307621) (3000,2.99871) (5000,8.20291)};
+\addplot+[dev3] coordinates {(1000,0.329919) (3000,3.5281) (5000,9.88189)};
+\addplot+[dev4] coordinates {(1000,0.33113) (3000,3.8051) (5000,10.3417)};
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[title={By columns},xlabel={Array size $n$},ylabel={Time (ms)},xmode=log,ymode=log,xtick={1000,3000,5000},xticklabels={{1{,}000},{3{,}000},{5{,}000}},ymin=0.02,ymax=400,]
+\addplot+[dev0] coordinates {(1000,0.461639) (3000,28.363) (5000,102.01)};
+\addplot+[dev1] coordinates {(1000,0.336768) (3000,4.26647) (5000,48.5454)};
+\addplot+[dev2] coordinates {(1000,0.558781) (3000,36.661) (5000,122.73)};
+\addplot+[dev3] coordinates {(1000,0.413693) (3000,28.8626) (5000,98.7102)};
+\addplot+[dev4] coordinates {(1000,0.4633) (3000,66.3752) (5000,201.741)};
+\end{axis}
+\end{tikzpicture}
+\par\smallskip\ref{leg}
+\caption{2D array sum: mean time vs.\ array size, same vertical scale (log scales).}\label{fig:y}
+\end{figure}
+\begin{table}[H]\centering\small
+\caption{2D array sum by rows: time per pass (ms).}\label{tab:row}
+\begin{tabular}{llrrrrrrr}\toprule
+Device & Size & Run 1 & Run 2 & Run 3 & Run 4 & Run 5 & Mean & Std.\ dev. \\ \midrule
+MSI Thin 15 & $1000\times1000$ & 0.2687 & 0.2644 & 0.2644 & 0.2644 & 0.2644 & \textbf{0.2652} & 0.0019 \\
+ & $3000\times3000$ & 2.798 & 2.838 & 2.792 & 2.791 & 2.861 & \textbf{2.816} & 0.032 \\
+ & $5000\times5000$ & 8.208 & 8.207 & 8.235 & 8.205 & 8.208 & \textbf{8.213} & 0.013 \\
+\addlinespace
+MacBook Air M4 & $1000\times1000$ & 0.0381 & 0.0389 & 0.0389 & 0.0390 & 0.0390 & \textbf{0.0388} & 0.0004 \\
+ & $3000\times3000$ & 0.4948 & 0.4504 & 0.4534 & 0.4295 & 0.4467 & \textbf{0.4550} & 0.0241 \\
+ & $5000\times5000$ & 1.407 & 1.409 & 1.409 & 1.409 & 1.408 & \textbf{1.408} & 0.0008 \\
+\addlinespace
+Dell G15 & $1000\times1000$ & 0.3087 & 0.3159 & 0.3034 & 0.3032 & 0.3069 & \textbf{0.3076} & 0.0052 \\
+ & $3000\times3000$ & 2.985 & 2.930 & 2.962 & 3.013 & 3.103 & \textbf{2.999} & 0.065 \\
+ & $5000\times5000$ & 8.220 & 8.417 & 8.274 & 7.868 & 8.235 & \textbf{8.203} & 0.203 \\
+\addlinespace
+Inspiron 15 & $1000\times1000$ & 0.3270 & 0.3328 & 0.3329 & 0.3294 & 0.3276 & \textbf{0.3299} & 0.0028 \\
+ & $3000\times3000$ & 3.553 & 3.545 & 3.538 & 3.501 & 3.504 & \textbf{3.528} & 0.024 \\
+ & $5000\times5000$ & 9.902 & 9.886 & 9.880 & 9.870 & 9.871 & \textbf{9.882} & 0.013 \\
+\addlinespace
+HP ZBook G7 & $1000\times1000$ & 0.3161 & 0.3199 & 0.3493 & 0.3344 & 0.3360 & \textbf{0.3311} & 0.0134 \\
+ & $3000\times3000$ & 3.756 & 4.077 & 4.020 & 3.625 & 3.547 & \textbf{3.805} & 0.236 \\
+ & $5000\times5000$ & 9.928 & 9.898 & 11.093 & 10.343 & 10.447 & \textbf{10.342} & 0.486 \\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[H]\centering\small
+\caption{2D array sum by columns: time per pass (ms).}\label{tab:column}
+\begin{tabular}{llrrrrrrr}\toprule
+Device & Size & Run 1 & Run 2 & Run 3 & Run 4 & Run 5 & Mean & Std.\ dev. \\ \midrule
+MSI Thin 15 & $1000\times1000$ & 0.4605 & 0.4630 & 0.4618 & 0.4618 & 0.4611 & \textbf{0.4616} & 0.0009 \\
+ & $3000\times3000$ & 28.893 & 28.188 & 28.389 & 28.323 & 28.021 & \textbf{28.363} & 0.328 \\
+ & $5000\times5000$ & 102.0 & 102.0 & 102.0 & 102.0 & 102.0 & \textbf{102.0} & 0.02 \\
+\addlinespace
+MacBook Air M4 & $1000\times1000$ & 0.3368 & 0.3383 & 0.3200 & 0.3445 & 0.3442 & \textbf{0.3368} & 0.0100 \\
+ & $3000\times3000$ & 4.247 & 4.248 & 4.308 & 4.245 & 4.283 & \textbf{4.266} & 0.028 \\
+ & $5000\times5000$ & 48.704 & 48.512 & 48.499 & 48.514 & 48.497 & \textbf{48.545} & 0.089 \\
+\addlinespace
+Dell G15 & $1000\times1000$ & 0.5587 & 0.5711 & 0.5557 & 0.5559 & 0.5525 & \textbf{0.5588} & 0.0072 \\
+ & $3000\times3000$ & 36.213 & 35.890 & 36.662 & 36.491 & 38.048 & \textbf{36.661} & 0.829 \\
+ & $5000\times5000$ & 122.9 & 123.5 & 123.8 & 120.8 & 122.6 & \textbf{122.7} & 1.2 \\
+\addlinespace
+Inspiron 15 & $1000\times1000$ & 0.4150 & 0.4186 & 0.4148 & 0.4116 & 0.4085 & \textbf{0.4137} & 0.0038 \\
+ & $3000\times3000$ & 29.478 & 29.218 & 28.507 & 28.502 & 28.608 & \textbf{28.863} & 0.454 \\
+ & $5000\times5000$ & 98.819 & 98.697 & 98.676 & 98.671 & 98.688 & \textbf{98.710} & 0.062 \\
+\addlinespace
+HP ZBook G7 & $1000\times1000$ & 0.4426 & 0.4527 & 0.4832 & 0.4725 & 0.4655 & \textbf{0.4633} & 0.0160 \\
+ & $3000\times3000$ & 69.712 & 67.800 & 68.310 & 62.739 & 63.315 & \textbf{66.375} & 3.142 \\
+ & $5000\times5000$ & 193.5 & 199.6 & 203.1 & 207.7 & 204.8 & \textbf{201.7} & 5.5 \\
+\bottomrule\end{tabular}\end{table}
+
+\subsection{Small files}
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[title={Create},xlabel={Files},ylabel={Time (ms)},xmode=log,ymode=log,xtick={100,1000,10000},xticklabels={{100},{1{,}000},{10{,}000}},ymin=0.2,ymax=900,]
+\addplot+[dev0] coordinates {(100,0.743186) (1000,10.5764) (10000,116.859)};
+\addplot+[dev1] coordinates {(100,5.84263) (1000,63.442) (10000,567.67)};
+\addplot+[dev2] coordinates {(100,2.93115) (1000,37.1391) (10000,379.656)};
+\addplot+[dev3] coordinates {(100,0.959301) (1000,13.3358) (10000,135.31)};
+\addplot+[dev4] coordinates {(100,1.4052) (1000,17.5747) (10000,191.41)};
+\end{axis}
+\end{tikzpicture}
+\hfill
+\begin{tikzpicture}
+\begin{axis}[title={Delete},xlabel={Files},ylabel={Time (ms)},xmode=log,ymode=log,xtick={100,1000,10000},xticklabels={{100},{1{,}000},{10{,}000}},ymin=0.2,ymax=900,]
+\addplot+[dev0] coordinates {(100,0.326409) (1000,3.66891) (10000,43.2238)};
+\addplot+[dev1] coordinates {(100,4.33148) (1000,47.5898) (10000,349.607)};
+\addplot+[dev2] coordinates {(100,1.76783) (1000,19.2008) (10000,197.639)};
+\addplot+[dev3] coordinates {(100,0.511725) (1000,5.91622) (10000,61.6695)};
+\addplot+[dev4] coordinates {(100,0.92397) (1000,10.3532) (10000,117.168)};
+\end{axis}
+\end{tikzpicture}
+\par\smallskip\ref{leg}
+\caption{Small files: mean time vs.\ number of files, same vertical scale (log scales).}\label{fig:f}
+\end{figure}
+\begin{table}[H]\centering\small
+\caption{Creating small files: time for the whole set (ms).}\label{tab:c}
+\begin{tabular}{llrrrrrrr}\toprule
+Device & Files & Run 1 & Run 2 & Run 3 & Run 4 & Run 5 & Mean & Std.\ dev. \\ \midrule
+MSI Thin 15 & 100 & 0.7429 & 0.7366 & 0.7475 & 0.7470 & 0.7418 & \textbf{0.7432} & 0.0044 \\
+ & 1{,}000 & 10.552 & 10.603 & 10.529 & 10.632 & 10.566 & \textbf{10.576} & 0.041 \\
+ & 10{,}000 & 116.0 & 117.3 & 116.6 & 116.6 & 117.8 & \textbf{116.9} & 0.7 \\
+\addlinespace
+MacBook Air M4 & 100 & 5.895 & 5.746 & 5.790 & 5.886 & 5.897 & \textbf{5.843} & 0.070 \\
+ & 1{,}000 & 61.707 & 62.587 & 63.839 & 62.871 & 66.207 & \textbf{63.442} & 1.722 \\
+ & 10{,}000 & 586.6 & 563.5 & 554.1 & 556.1 & 578.0 & \textbf{567.7} & 14.1 \\
+\addlinespace
+Dell G15 & 100 & 3.144 & 2.912 & 2.859 & 2.858 & 2.883 & \textbf{2.931} & 0.121 \\
+ & 1{,}000 & 37.872 & 36.592 & 37.126 & 37.369 & 36.737 & \textbf{37.139} & 0.513 \\
+ & 10{,}000 & 393.0 & 375.3 & 378.2 & 373.8 & 378.0 & \textbf{379.7} & 7.7 \\
+\addlinespace
+Inspiron 15 & 100 & 0.9109 & 0.9763 & 0.9729 & 0.9671 & 0.9692 & \textbf{0.9593} & 0.0273 \\
+ & 1{,}000 & 13.466 & 13.474 & 13.289 & 13.231 & 13.219 & \textbf{13.336} & 0.126 \\
+ & 10{,}000 & 136.3 & 135.2 & 136.2 & 134.6 & 134.3 & \textbf{135.3} & 0.9 \\
+\addlinespace
+HP ZBook G7 & 100 & 1.410 & 1.386 & 1.423 & 1.404 & 1.402 & \textbf{1.405} & 0.013 \\
+ & 1{,}000 & 17.093 & 17.213 & 16.847 & 17.166 & 19.555 & \textbf{17.575} & 1.116 \\
+ & 10{,}000 & 199.5 & 198.5 & 184.4 & 197.2 & 177.4 & \textbf{191.4} & 9.9 \\
+\bottomrule\end{tabular}\end{table}
+\begin{table}[H]\centering\small
+\caption{Deleting small files: time for the whole set (ms).}\label{tab:d}
+\begin{tabular}{llrrrrrrr}\toprule
+Device & Files & Run 1 & Run 2 & Run 3 & Run 4 & Run 5 & Mean & Std.\ dev. \\ \midrule
+MSI Thin 15 & 100 & 0.3250 & 0.3281 & 0.3260 & 0.3251 & 0.3279 & \textbf{0.3264} & 0.0015 \\
+ & 1{,}000 & 3.643 & 3.648 & 3.667 & 3.740 & 3.646 & \textbf{3.669} & 0.041 \\
+ & 10{,}000 & 43.579 & 43.063 & 43.198 & 43.184 & 43.094 & \textbf{43.224} & 0.207 \\
+\addlinespace
+MacBook Air M4 & 100 & 4.165 & 4.219 & 4.419 & 4.397 & 4.458 & \textbf{4.331} & 0.131 \\
+ & 1{,}000 & 46.246 & 46.716 & 47.250 & 48.651 & 49.085 & \textbf{47.590} & 1.229 \\
+ & 10{,}000 & 346.9 & 348.2 & 346.9 & 350.1 & 355.9 & \textbf{349.6} & 3.8 \\
+\addlinespace
+Dell G15 & 100 & 1.802 & 1.749 & 1.794 & 1.738 & 1.756 & \textbf{1.768} & 0.029 \\
+ & 1{,}000 & 19.431 & 19.276 & 19.268 & 18.891 & 19.138 & \textbf{19.201} & 0.202 \\
+ & 10{,}000 & 195.8 & 199.9 & 197.5 & 197.8 & 197.3 & \textbf{197.6} & 1.5 \\
+\addlinespace
+Inspiron 15 & 100 & 0.5015 & 0.5111 & 0.5167 & 0.5152 & 0.5141 & \textbf{0.5117} & 0.0060 \\
+ & 1{,}000 & 5.990 & 5.945 & 5.901 & 5.890 & 5.854 & \textbf{5.916} & 0.052 \\
+ & 10{,}000 & 61.436 & 61.973 & 61.680 & 61.657 & 61.601 & \textbf{61.670} & 0.195 \\
+\addlinespace
+HP ZBook G7 & 100 & 0.9174 & 0.9183 & 0.9225 & 0.9328 & 0.9288 & \textbf{0.9240} & 0.0067 \\
+ & 1{,}000 & 10.070 & 10.070 & 10.158 & 10.110 & 11.358 & \textbf{10.353} & 0.563 \\
+ & 10{,}000 & 118.1 & 116.5 & 123.4 & 112.2 & 115.5 & \textbf{117.2} & 4.1 \\
+\bottomrule\end{tabular}\end{table}
+
+\section{Analysis}
+
+\subsection{Which device was fastest, and why?}
+
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item \textbf{Matrix: MacBook.} It took 7.9~ms for $400\times400$, 2.6 times faster than the next device (Dell G15) and 4 times faster than the ZBook. The M4 is the newest CPU here and has very fast single cores.
+\item \textbf{Primes: MacBook}, at every thread count. The Inspiron and Dell G15 were next and almost equal with 8 threads.
+\item \textbf{Balls: Inspiron}, followed by the MSI. These are the two laptops running Ubuntu directly. The gap to the others comes mostly from how each system displays frames, not from GPU power (see Section~\ref{sec:sur}).
+\item \textbf{2D array: MacBook}, in both orders. It read the largest array by rows in 1.4~ms, against 8.2~ms or more elsewhere, which points to its high memory bandwidth. It also used a different compiler, which may have contributed.
+\item \textbf{Files: MSI}, followed by the Inspiron. Both use Linux directly. The MacBook was slowest: about 5 times slower than the MSI at creating 10{,}000 files and 8 times slower at deleting them.
+\end{itemize}
+
+\subsection{Which part of the computer mattered most?}
+
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item \textbf{Matrix:} the speed of a single CPU core. The largest matrices need only about 4~MB in total.
+\item \textbf{Primes:} the CPU, especially integer division and the number of cores. It uses almost no memory.
+\item \textbf{Balls:} the graphics system. On the WSL2 laptops the FPS did not fall much, or at all, with more balls, so showing each frame was the limit and not drawing the balls.
+\item \textbf{2D array:} memory and cache. Both orders do the same additions, so the difference between them comes only from memory access.
+\item \textbf{Files:} the operating system and file system more than the SSD. The files are tiny and the program does not force them onto the disk, so much of the work can stay in RAM.
+\end{itemize}
+
+\subsection{How did time grow with input size?}
+
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item \textbf{Matrix:} the work grows as $n^3$, so going from 100 to 400 should take 64 times longer. We measured 56 to 63 times on four devices and 85 on the MacBook, whose $100\times100$ result was especially fast.
+\item \textbf{2D array:} from $n=1000$ to $5000$ there are 25 times more elements. By rows, time grew 27 to 36 times, close to linear. By columns it grew 144 to 435 times, because the array stops fitting in the cache (4~MB at $n=1000$, 100~MB at $n=5000$).
+\item \textbf{Files:} 100 times more files took 97 to 157 times longer to create, so growth is roughly linear.
+\item \textbf{Balls:} FPS fell by 29\% on the Inspiron and 36\% on the MSI from 100 to 10{,}000 balls, although there were 100 times more balls. Most of the time of a frame is therefore a fixed cost.
+\end{itemize}
+
+At $5000\times5000$, reading by columns was 10.0 to 34.5 times slower than by rows:
+
+\begin{table}[H]\centering\small
+\caption{Column time divided by row time for the $5000\times5000$ array.}
+\begin{tabular}{rrrrr}\toprule
+MSI Thin 15 & MacBook Air M4 & Dell G15 & Inspiron 15 & HP ZBook G7\\ \midrule
+12.4 & 34.5 & 15.0 & 10.0 & 19.5 \\
+\bottomrule\end{tabular}\end{table}
+
+C stores an array row by row. Reading by rows uses every value in each cache line and lets the CPU fetch the next data early. Reading by columns jumps 20{,}000 bytes each time, so it uses only one value from each cache line it loads.
+
+\subsection{Parallel speedup}
+
+\begin{table}[H]\centering\small
+\caption{Speedup over 1 thread. The last column is our estimate of the best possible with equal-size ranges.}\label{tab:spd}
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrrrr@{}}\toprule
+& MSI Thin 15 & MacBook Air M4 & Dell G15 & Inspiron 15 & HP ZBook G7 & Limit\\ \midrule
+2 threads & 1.60 & 1.61 & 1.54 & 1.54 & 1.51 & 1.60 \\
+4 threads & 3.00 & 2.78 & 2.70 & 2.78 & 2.59 & 2.98 \\
+8 threads & 5.19 & 3.77 & 4.00 & 3.33 & 4.32 & 5.80 \\
+\bottomrule\end{tabular}\end{table}
+
+With 8 threads the program ran 3.3 to 5.2 times faster, not 8 times. There are two main reasons:
+
+\begin{enumerate}\setlength{\itemsep}{3pt}
+\item \textbf{The work is not divided equally.} Each thread gets the same amount of numbers, but large numbers need more divisions. The last thread has the most work and the others wait for it. We counted the loop steps in each part and found that this alone limits the speedup to 1.60, 2.98 and 5.80. The results with 2 and 4 threads are close to these limits. Giving threads small blocks of numbers as they become free would fix this.
+\item \textbf{Eight threads do not get eight equal cores.} The Inspiron has only 4 cores, so its 8 threads share them, and it had the lowest speedup (3.33). The ZBook has 6 cores. The MacBook and MSI mix fast and slower efficient cores. CPUs also usually lower their clock speed when many cores are busy.
+\end{enumerate}
+
+\subsection{Surprising results}\label{sec:sur}
+
+\begin{itemize}\setlength{\itemsep}{3pt}
+\item \textbf{The compiler changed the primes result.} The MSI and ZBook needed about 3~s with one thread, while the Inspiron and Dell G15 needed 1.1 to 1.3~s, although the MSI has a newer CPU than both. The two slow laptops used GCC~15.2 and the two fast ones GCC~13.3. We looked at the generated code: GCC~15.2 uses two division instructions per loop step, while GCC~13.2 (the closest version we had) uses one. As a check, we rewrote the loop to use one division and ran both versions on the ZBook with GCC~15.2: the time fell from about 4.1~s to 2.1~s (the laptop was in use, so both are slower than in Table~\ref{tab:p}). So this program compares compilers as well as CPUs.
+\item \textbf{Powerful laptops had low FPS.} The Dell G15 reached only 35 to 49 FPS and the ZBook about 165, against thousands on Ubuntu. Both ran inside WSL2, where every frame must pass from Linux to Windows. The FPS values are therefore not a fair comparison of the GPUs.
+\item \textbf{The MacBook's FPS was unstable.} With 10{,}000 balls, two runs gave 120 FPS and three gave 639 to 763, so the standard deviation (333) is very large and the mean is not reliable. All runs with 1{,}000 balls were also near 120. This looks like a frame limit applied by macOS during some runs.
+\item \textbf{The fastest computer was the slowest with files.} The MacBook won the CPU and memory tests but came last in creating and deleting files. This suggests that macOS and its file system do more work per file than Linux.
+\end{itemize}
+
+\section{Conclusion}
+
+No device was best at everything. The MacBook Air M4 was fastest in the matrix, primes and array programs, while the laptops running Ubuntu directly were fastest in graphics and files. Hardware was only part of the reason: the operating system, WSL2 and the compiler version also changed the results a lot. The way a program is written matters too. Reading an array in the wrong order made it at least 10 times slower, and splitting work unevenly limited the parallel speedup. For a fairer comparison of the hardware, all devices should use the same operating system and compiler version.
+
+\subsection*{Contribution of each member}
+
+Every member ran all five programs on their own device and recorded its results and specifications. In addition:
+
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item \textbf{Adham Bahaa Eldin Mohamed Hamada:} improved GPU detection in the graphics program for WSL2; tests on the HP ZBook G7.
+\item \textbf{Abdullah Ahmed Mohamed Elsherbiny:} tests on the Inspiron 15 (Ubuntu).
+\item \textbf{Mohamed Mahmoud Mohamed Ismail:} tests on the Dell G15 (WSL2).
+\item \textbf{Youssef Diaa Abdelmohsen Mahmoud Elghanam:} updated the small files program for macOS; tests on the MacBook Air M4.
+\item \textbf{Youssef Mohamed Mahmoud Abdelhamid:} set up the shared project with the programs, build file and measurement instructions; tests on the MSI Thin 15.
+\end{itemize}
+
+\end{document}
